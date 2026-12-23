@@ -14,7 +14,7 @@ type SlideDeckProps = {
 };
 
 export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLElement>(null);
 
   const slides = useCallback(() => {
     const root = scrollerRef.current;
@@ -59,6 +59,8 @@ export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
       ) {
         return;
       }
+      // Space presses the focused button; it must not also change slides.
+      if (event.key === " " && event.target instanceof HTMLButtonElement) return;
 
       const items = slides();
       if (items.length === 0) return;
@@ -85,12 +87,12 @@ export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
   }, [slides]);
 
   return (
-    <div
+    <main
       ref={scrollerRef}
-      className="irene-scroller overflow-x-hidden pt-14 md:h-dvh md:overflow-y-auto md:pt-0"
+      className="irene-scroller overflow-x-hidden pt-[var(--header-h)] md:h-dvh md:overflow-y-auto md:pt-0"
     >
       {children}
-    </div>
+    </main>
   );
 }
 

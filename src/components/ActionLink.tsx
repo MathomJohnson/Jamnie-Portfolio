@@ -3,31 +3,39 @@ import type { ReactNode } from "react";
 type ActionLinkProps = {
   href: string;
   children: ReactNode;
-  /** Set for downloads and external destinations. */
+  icon?: ReactNode;
+  /** Opens in a new tab. */
   external?: boolean;
-  className?: string;
+  /** Saves the target instead of opening it, under this file name. */
+  download?: string;
+  /** `outline` is the one main action in a group; `text` is everything beside it. */
+  variant?: "outline" | "text";
 };
 
-/** Outlined mono button whose ink fill wipes up from the bottom edge on hover. */
+const variants = {
+  outline:
+    "h-12 border border-ink px-6 hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper",
+  text: "link-underline h-12",
+};
+
 export function ActionLink({
   href,
   children,
+  icon,
   external = false,
-  className = "",
+  download,
+  variant = "outline",
 }: ActionLinkProps) {
   return (
     <a
       href={href}
+      download={download}
       {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-      className={`group relative inline-flex items-center overflow-hidden border border-ink/35 px-7 py-3.5 font-mono text-[0.6875rem] tracking-[0.22em] uppercase transition-colors duration-500 hover:border-ink focus-visible:border-ink ${className}`}
+      className={`inline-flex items-center gap-3 text-[0.9375rem] font-medium transition-colors duration-300 ${variants[variant]}`}
     >
-      <span
-        aria-hidden
-        className="absolute inset-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
-      />
-      <span className="relative transition-colors duration-500 group-hover:text-paper group-focus-visible:text-paper">
-        {children}
-      </span>
+      <span>{children}</span>
+      {icon}
+      {external ? <span className="sr-only">(opens in a new tab)</span> : null}
     </a>
   );
 }

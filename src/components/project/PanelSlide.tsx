@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { IrenePanel, IreneSlide } from "@/lib/projects/irene";
-import { SlideCaption, SlideShell, useTapCaption } from "@/components/project/slide-shared";
+import { SlideCaption, SlideShell } from "@/components/project/slide-shared";
 
 const COLUMN_GAP = 32;
 
@@ -55,10 +55,10 @@ function useSharedScale(panels: readonly IrenePanel[]) {
 function PlanLabel({ panel }: { panel: IrenePanel }) {
   return (
     <figcaption className="mb-3 flex flex-col items-center gap-1.5 text-center">
-      <span className="font-condensed text-[clamp(1.35rem,2.2vw,2rem)] leading-none font-extrabold tracking-[0.06em] text-[var(--irene-paper)] uppercase">
+      <span className="bodoni-text text-[clamp(1.375rem,2vw,1.75rem)] leading-none text-[var(--irene-paper)]">
         {panel.label}
       </span>
-      <span className="font-mono text-[0.75rem] tracking-[0.18em] text-[var(--irene-steel)] uppercase">
+      <span className="text-[0.8125rem] text-[var(--irene-steel)]">
         {panel.sheet}
       </span>
     </figcaption>
@@ -71,9 +71,9 @@ function UniformPlans({ panels }: { panels: readonly IrenePanel[] }) {
   return (
     <div
       ref={frameRef}
-      className="flex min-h-0 flex-1 items-center justify-center px-6 pt-8 sm:px-10 md:px-14 md:pt-28 md:pb-32"
+      className="flex min-h-0 flex-1 items-center page-gutter justify-center pt-8 md:pt-28 md:pb-36"
     >
-      <div className="flex flex-col items-center gap-5 md:flex-row md:items-center md:gap-8">
+      <div className="flex flex-col items-center gap-5 md:flex-row md:items-start md:gap-8">
         {panels.map((panel) => {
           const width = Math.floor(panel.width * scale);
           const height = Math.floor(panel.height * scale);
@@ -98,17 +98,16 @@ function UniformPlans({ panels }: { panels: readonly IrenePanel[] }) {
 }
 
 export function PanelSlide({ slide }: { slide: IreneSlide }) {
-  const tap = useTapCaption();
   const panels = slide.panels ?? [];
   const uniform = slide.layout === "thirds";
 
   return (
     <SlideShell id={`slide-${slide.id}`}>
-      <div className="slide relative flex w-full flex-col md:h-full" tabIndex={0} {...tap}>
+      <div className="relative flex w-full flex-col md:h-full">
         {uniform ? (
           <UniformPlans panels={panels} />
         ) : (
-          <div className="grid min-h-0 flex-1 gap-8 px-6 pt-8 sm:px-12 md:grid-cols-[0.55fr_1fr] md:grid-rows-1 md:gap-10 md:px-16 md:pt-28 md:pb-36">
+          <div className="grid min-h-0 flex-1 page-gutter gap-8 pt-8 md:grid-cols-[0.55fr_1fr] md:grid-rows-1 md:gap-10 md:pt-28 md:pb-44">
             {panels.map((panel) => (
               <figure key={panel.sheet} className="flex min-h-0 min-w-0 flex-col">
                 <PlanLabel panel={panel} />
@@ -128,7 +127,7 @@ export function PanelSlide({ slide }: { slide: IreneSlide }) {
             ))}
           </div>
         )}
-        <SlideCaption heading={slide.heading} caption={slide.caption} />
+        <SlideCaption heading={slide.heading} caption={slide.caption} placement="below" />
       </div>
     </SlideShell>
   );

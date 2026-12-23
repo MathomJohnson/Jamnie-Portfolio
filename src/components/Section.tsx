@@ -4,13 +4,18 @@ type SectionProps = {
   id: string;
   children: ReactNode;
   className?: string;
+  /** Names the section when it has no visible heading of its own. */
+  label?: string;
 };
 
-export function Section({ id, children, className = "" }: SectionProps) {
+/** One full screen on desktop, starting below the fixed header. Grows if its content is taller. */
+export function Section({ id, children, className = "", label }: SectionProps) {
   return (
     <section
       id={id}
-      className={`snap-section relative flex w-full flex-col justify-center px-6 py-14 sm:px-10 sm:py-20 md:min-h-dvh md:h-dvh lg:px-16 ${className}`}
+      aria-label={label}
+      aria-labelledby={label ? undefined : `${id}-title`}
+      className={`snap-section page-gutter flex w-full flex-col pt-[calc(var(--header-h)+1.5rem)] pb-14 sm:pb-20 lg:min-h-dvh lg:pt-[calc(var(--header-h)+2.5rem)] lg:pb-10 ${className}`}
     >
       {children}
     </section>

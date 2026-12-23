@@ -79,12 +79,6 @@ await withBrowser(POINTER_DEVICE, async (browser) => {
     hover: 'a[href^="mailto:"]',
   });
   await shoot(browser, "d7-irene-front", { ...desktop, url: "/projects/irene" });
-  await shoot(browser, "d7b-irene-front-caption", {
-    ...desktop,
-    url: "/projects/irene",
-    hover: "#slide-front .slide",
-    wait: 2800,
-  });
   await shoot(browser, "d7c-irene-backstory", {
     ...desktop,
     url: "/projects/irene",

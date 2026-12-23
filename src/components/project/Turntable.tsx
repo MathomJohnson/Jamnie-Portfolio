@@ -311,7 +311,7 @@ export function Turntable({
           />
         ) : null}
         {/* Top-right overlay so it never meets the bottom slide caption; gutter matches SlideCaption. */}
-        <p className="pointer-events-none absolute right-0 bottom-full px-6 py-4 font-mono text-[0.625rem] tracking-[0.22em] text-[var(--irene-steel)] uppercase sm:px-12 lg:top-0 lg:bottom-auto lg:px-16 lg:py-6">
+        <p className="pointer-events-none absolute right-0 bottom-full page-gutter py-3 text-[0.8125rem] text-[var(--irene-steel)] lg:top-20 lg:bottom-auto">
           {caption}
         </p>
       </div>

@@ -1,32 +1,37 @@
 @import "tailwindcss";
 
 /*
- * Palette is fixed by Jamnie's spec: paper #EDE6D8, ink #2A251F, muted #B8A98C.
- * Project pages override --paper/--ink/--muted locally to swap the whole scheme.
+ * White sheet, black ink, two greys. Colour comes only from the projects themselves.
+ * Type: Bodoni Moda for the name, headings and the quotation; Inter for everything else.
  */
 :root {
   color-scheme: only light;
-  --paper: #ede6d8;
-  --paper-deep: #e5dccb;
-  --ink: #2a251f;
-  --muted: #b8a98c;
+  --paper: #ffffff;
+  --ink: #111111;
+  /* Secondary text, 7:1 on white. */
+  --soft: #595959;
+  /* Hairlines between sections and around white images. */
+  --rule: #b3b3b3;
 
-  --grid-minor: 8px;
-  --grid-major: 96px;
+  --header-h: 3.75rem;
+  --gutter: max(1.5rem, 4.5vw, calc((100vw - 104rem) / 2));
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 4.5rem;
+  }
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
-  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
 
-  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-condensed: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -37,81 +42,149 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--muted) 60%, transparent);
-  color: var(--ink);
-}
-
-/* One readable mono label for the hero sheet label, section headers and footer. */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
-/* Drafting sheet: fine minor grid over a heavier major grid, plus a paper vignette.
-   Fixed so the whole site reads as one continuous sheet rather than per-section paper. */
-.drafting-grid {
-  background-image:
-    radial-gradient(
-      ellipse 120% 90% at 50% 40%,
-      transparent 45%,
-      color-mix(in srgb, var(--muted) 22%, transparent) 100%
-    ),
-    repeating-linear-gradient(
-      to right,
-      color-mix(in srgb, var(--muted) 42%, transparent) 0 1px,
-      transparent 1px var(--grid-major)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--muted) 42%, transparent) 0 1px,
-      transparent 1px var(--grid-major)
-    ),
-    repeating-linear-gradient(
-      to right,
-      color-mix(in srgb, var(--muted) 20%, transparent) 0 1px,
-      transparent 1px var(--grid-minor)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--muted) 20%, transparent) 0 1px,
-      transparent 1px var(--grid-minor)
-    );
+/* Shared left and right margin, capped so ultrawide screens keep the composition. */
+.page-gutter {
+  padding-inline: var(--gutter);
 }
 
-/* One-section-per-screen snap on desktop only; phones get plain smooth scrolling. */
-@media (min-width: 768px) {
+/* Bodoni's optical sizes, set a step sturdier than automatic so the hairlines survive on
+   standard-resolution screens. `poster` for the name and quotation, `title` for headings,
+   `text` for anything near body size. */
+@utility bodoni-poster {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 60;
+}
+
+@utility bodoni-title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 24;
+}
+
+@utility bodoni-text {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 12;
+}
+
+/* Tracked capitals: the masthead and the discipline line only. */
+.label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* An underline that draws in on hover or focus and stays for the current section. */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out-expo);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible,
+.link-underline[aria-current="true"],
+.group:hover .link-underline,
+.group:focus-visible .link-underline {
+  background-size: 100% 1px;
+}
+
+/* The one entrance on the site: the name rises out of its line while the portrait is uncovered. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(102%);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-uncover {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: hero-rise 1.1s var(--ease-out-expo) backwards;
+  }
+
+  .hero-fade {
+    animation: hero-fade 0.9s ease-out 0.45s backwards;
+  }
+
+  .hero-portrait {
+    animation: hero-uncover 1.4s var(--ease-out-expo) backwards;
+  }
+
+  .hero-portrait > img {
+    animation: hero-settle 1.8s var(--ease-out-expo) backwards;
+  }
+
+  /* Tied to scroll position, so it is simply a finished line where that is unsupported. */
+  @supports (animation-timeline: view()) {
+    .draw-rule {
+      transform-origin: left;
+      animation: draw-rule linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+/* Sections settle to the top of the screen on desktop. `proximity` never traps a section
+   that is taller than the window; smaller screens scroll freely. */
+@media (min-width: 1024px) {
   html {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
   }
 
   .snap-section {
-    scroll-snap-stop: always;
+    scroll-snap-align: start;
   }
-}
-
-.snap-section {
-  scroll-snap-align: start;
 }
 
 /* Irene project page: on desktop it has its own snapping scroller, so the page itself
    does not scroll. Phones scroll the page normally with no snap. */
 html:has(.project-irene) {
   scroll-snap-type: none;
+  background-color: #100e0e;
 }
 
 html:has(.project-irene) body {
@@ -127,19 +200,13 @@ html:has(.project-irene) body {
 
 .project-irene {
   --irene-bg: #100e0e;
-  --irene-paper: #ece6d9;
-  --irene-paper-dim: #dcd4c2;
+  --irene-paper: #f5f5f5;
   --irene-brick: #6e1220;
   --irene-accent: #c81e3a;
-  --irene-steel: #a7abb2;
-  --irene-steel-dim: #6b6f75;
-  --irene-ink: #1c1815;
+  --irene-steel: #b4b7bd;
 }
 
-.irene-scroller {
-  background: var(--irene-bg);
-}
-
+.irene-scroller,
 .irene-slide {
   background: var(--irene-bg);
 }
@@ -156,29 +223,22 @@ html:has(.project-irene) body {
   }
 }
 
+/* Keeps the header legible over a full-bleed render. */
+@media (min-width: 768px) {
+  .header-scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--header-h) * 2);
+    background: linear-gradient(rgb(0 0 0 / 0.8), transparent);
+  }
+}
+
 .irene-slide-brick {
   background: var(--irene-brick);
 }
 
-/* Desktop: captions fade up over the slide on hover. Phones: always shown under the image. */
-@media (min-width: 768px) {
-  .slide-caption {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .slide:hover .slide-caption,
-  .slide:focus-within .slide-caption,
-  .slide[data-open="true"] .slide-caption {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Drawings are black on white; the page is not. */
 .irene-line-art {
   filter: invert(1);
 }
@@ -194,16 +254,9 @@ html:has(.project-irene) body {
     scroll-behavior: auto;
   }
 
-  .slide-caption {
-    opacity: 1;
-    transform: none;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

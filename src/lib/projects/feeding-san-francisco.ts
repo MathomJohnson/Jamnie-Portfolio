@@ -94,9 +94,8 @@ export const fsfImages = {
 
 export const fsfCopy = {
   title: "Feeding San Francisco",
-  kicker: "Second Year Evolution",
   subtitle: "Designing Systems of Care",
-  meta: "2025 / Community design",
+  meta: "Second Year Evolution, 2025",
 
   system: [
     "The second year is where Feeding San Francisco found its true direction. What began as a simple donation effort evolved into a designed system, a structured, intentional experience built around care, dignity, and access. Instead of collecting whatever non‑perishables came in, I began curating targeted resource boxes sourced directly from undistributed student meal plan funds. This was the shift that transformed the project from passive collection into active design.",
@@ -142,4 +141,9 @@ export const fsfCopy = {
   closing:
     "This year marked the first time Feeding San Francisco truly became a “we.” What started as a personal vision evolved into a collective effort, students, artists, and community members working together to turn empathy into action. It demonstrated the impact of a designed care system and the strength of student driven community support.",
   signature: "Jamnie",
+} as const;
+
+export const fsfNext = {
+  href: "/projects/irene",
+  label: "Next: Irene",
 } as const;

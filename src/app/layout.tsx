@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Bodoni_Moda, Inter } from "next/font/google";
+import { site } from "@/lib/content";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// `opsz` lets the browser pick the fine-hairline display cut at large sizes.
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -16,23 +18,23 @@ const inter = Inter({
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Jamnie Whawhen — Architecture Portfolio",
-  description:
-    "Architecture portfolio of Jamnie Whawhen. Exterior-led work in mass, material and gesture.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Design Portfolio`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+  },
 };
 
 // The palette is fixed: opt out of browsers' automatic dark mode (Chrome, Samsung Internet).
 export const viewport: Viewport = {
   colorScheme: "only light",
-  themeColor: "#EDE6D8",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${inter.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-paper text-ink">{children}</body>
     </html>

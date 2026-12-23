@@ -1,51 +1,41 @@
-/**
- * Every string on the main page lives here.
- *
- * Items marked PLACEHOLDER were not specified in Jamnie's brief and are
- * standing in until she supplies the real copy.
- */
+/** Every string on the main page lives here. Copy is Jamnie's; keep her wording. */
 
 export const site = {
   name: "Jamnie Whawhen",
-  role: "Architecture",
-  /** PLACEHOLDER — confirm the year she wants on the sheet label. */
-  sheetLabel: "Architecture Portfolio / 2026",
+  masthead: "Design / Portfolio",
+  description:
+    "An emerging interdisciplinary designer exploring form, material, fabrication, and gesture.",
+  url: "https://jamnie-portfolio.vercel.app",
   email: "jswhawhen@dons.usfca.edu",
-  /** PLACEHOLDER — swap in her real LinkedIn profile URL. */
-  linkedInUrl: "https://www.linkedin.com/",
-  /** PLACEHOLDER — replace public/Jamnie-Whawhen-Resume.pdf with the real file. */
   resumeUrl: "/Jamnie-Whawhen-Resume.pdf",
 } as const;
 
 export const hero = {
-  /** PLACEHOLDER — one-line intro, hers to rewrite. */
-  intro:
-    "A rising junior working in mass, material and gesture — the concept that reads whole the moment you see it.",
+  intro: site.description,
   portrait: {
-    src: "/images/jamnie-hero.jpeg",
-    alt: "Jamnie Whawhen standing outdoors in a courtyard",
-    width: 768,
-    height: 1024,
+    src: "/images/jamnie-whawhen.webp",
+    alt: "Portrait of Jamnie Whawhen, smiling, in glasses and a taupe knit sweater",
+    width: 1333,
+    height: 2000,
   },
 } as const;
 
-/** Verbatim from Jamnie's brief. Do not paraphrase without asking her. */
 export const about = {
-  portrait: {
-    src: "/images/jamnie-portrait.jpg",
-    alt: "Portrait of Jamnie Whawhen",
-    width: 1050,
-    height: 1400,
-  },
+  title: "About",
   paragraphs: [
-    "I'm a rising junior studying architecture, and I still think of myself as a student, not just because I'm in school, but because I'm aware of how much I don't know yet. Right now, my work is predominantly exterior, and that's not an accident. My design thinking is strongest at the big, expressive gesture, the concept that reads as whole the moment you see it. I haven't fully found my footing with interiors yet: circulation, spatial sequence, the way a building holds someone inside it. I'm working on that. Exteriors right now are honest expressions about where I am.",
-    "I stuck with architecture because it demanded something of me. It asks for real hours and real effort. Doing this work, and doing it well, means something to me beyond the buildings themselves.",
+    "I’m an architecture student at the University of San Francisco and I consider myself a designer. I’m drawn to form, fabrication, material, and the process of bringing an idea into the physical world.",
+    "My work often begins with a big, expressive gesture. I’m interested in how design can carry identity, tell a story, and make someone feel something. That curiosity extends far beyond architecture.",
+    "I stuck with architecture because it demanded something of me. It asks for real hours, real effort, and a willingness to sit with the things you don’t understand yet. I still consider myself a student, not simply because I’m in school, but because I’m aware of how much I have yet to learn.",
+    "I don’t know exactly where design will take me, and I don’t necessarily want to know yet. I want to explore, make things, work with people who care deeply about what they do, and bring life, intention, and soul to everything I create.",
   ],
 } as const;
 
+export const work = {
+  title: "Selected Works",
+  disciplines: ["Architecture", "Design", "Fabrication"],
+} as const;
+
 export const contact = {
-  /** PLACEHOLDER — Jamnie to choose the quote she wants to close on. */
-  quote:
-    "We shape our buildings; thereafter they shape us.",
-  quoteAttribution: "Winston Churchill",
+  title: "Contact",
+  quote: "The age of the architects is coming.",
 } as const;

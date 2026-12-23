@@ -1,66 +1,35 @@
-"use client";
-
-import { motion } from "motion/react";
 import { ActionLink } from "@/components/ActionLink";
+import { ResumeLinks } from "@/components/ResumeLinks";
 import { Section } from "@/components/Section";
-import { SectionLabel } from "@/components/SectionLabel";
+import { SectionHeading } from "@/components/SectionHeading";
 import { contact, site } from "@/lib/content";
-import { riseVariants, stagger, viewport } from "@/lib/motion";
 
 export function Contact() {
   return (
-    <Section id="contact" className="md:justify-between">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewport}
-        variants={stagger()}
-        className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center text-center"
-      >
-        <SectionLabel index="04" title="Contact" className="mx-auto w-full max-w-xs" />
+    <Section id="contact" className="pb-6 sm:pb-6 lg:pb-6">
+      <blockquote className="flex flex-1 items-center py-12 lg:py-8">
+        <p className="max-w-[13em] bodoni-poster text-[clamp(3rem,8.6vw,9.5rem)] leading-[1.02] tracking-[-0.03em] text-balance italic">
+          <span className="-ml-[0.4em] inline-block w-[0.4em] max-lg:ml-0">“</span>
+          {contact.quote}”
+        </p>
+      </blockquote>
 
-        <motion.blockquote variants={riseVariants} className="mx-auto mt-12 max-w-3xl sm:mt-14">
-          <p className="font-display text-[clamp(1.75rem,4.6vw,3.25rem)] leading-[1.25] font-light text-balance text-ink italic">
-            &ldquo;{contact.quote}&rdquo;
-          </p>
-          <footer className="mt-6 font-mono text-[0.625rem] tracking-[0.28em] text-ink/45 uppercase">
-            {contact.quoteAttribution}
-          </footer>
-        </motion.blockquote>
-
-        <motion.div
-          variants={riseVariants}
-          className="mt-14 flex flex-wrap items-center justify-center gap-4"
-        >
+      <div className="relative">
+        <SectionHeading section="contact" title={contact.title} midPage />
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
           <ActionLink href={`mailto:${site.email}`}>Email me</ActionLink>
-          <ActionLink href={site.linkedInUrl} external>
-            LinkedIn
-          </ActionLink>
-        </motion.div>
-      </motion.div>
+          <ResumeLinks variant="text" />
+        </div>
+      </div>
 
-      <motion.footer
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger(0.06)}
-        className="mx-auto mt-16 w-full max-w-6xl"
-      >
-        <motion.div variants={riseVariants} className="h-px w-full bg-ink/25" />
-        <motion.div
-          variants={riseVariants}
-          className="label flex flex-col items-center gap-2 pt-5 sm:flex-row sm:justify-between sm:gap-3"
-        >
-          <span>{site.name}</span>
-          <a
-            href={`mailto:${site.email}`}
-            className="lowercase transition-colors hover:text-ink"
-          >
-            {site.email}
-          </a>
-          <span>&copy; {new Date().getFullYear()}</span>
-        </motion.div>
-      </motion.footer>
+      <footer className="mt-10 flex flex-col text-sm text-soft sm:flex-row sm:items-center sm:justify-between">
+        <span>
+          © {new Date().getFullYear()} {site.name}
+        </span>
+        <a href={`mailto:${site.email}`} className="link-underline flex h-8 items-center self-start text-ink">
+          {site.email}
+        </a>
+      </footer>
     </Section>
   );
 }

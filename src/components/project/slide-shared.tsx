@@ -1,47 +1,44 @@
-"use client";
-
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type SlideCaptionProps = {
   heading: string;
   caption: string;
+  /** The first slide carries the page title. */
+  as?: "h1" | "h2";
+  /** Over a photo the caption gets a scrim; beside a drawing it sits in its own column. */
+  placement?: "over" | "beside" | "below";
 };
 
-export function SlideCaption({ heading, caption }: SlideCaptionProps) {
+const placements = {
+  over: "md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-black/90 md:via-black/60 md:to-transparent md:pt-32",
+  beside: "md:absolute md:inset-x-0 md:bottom-0 lg:right-auto lg:w-[34%] lg:pr-0",
+  below: "md:absolute md:inset-x-0 md:bottom-0",
+};
+
+export function SlideCaption({
+  heading,
+  caption,
+  as: Heading = "h2",
+  placement = "over",
+}: SlideCaptionProps) {
   return (
-    <div className="slide-caption pointer-events-none relative z-10 px-6 pt-5 pb-14 sm:px-12 md:absolute md:inset-x-0 md:bottom-0 md:py-12 lg:px-16">
-      <h3 className="font-condensed text-[1.75rem] leading-none font-extrabold tracking-[0.04em] text-[var(--irene-accent)] uppercase sm:text-[1.75rem]">
+    <div
+      className={`page-gutter pointer-events-none relative z-10 pt-5 pb-14 md:pb-10 ${placements[placement]}`}
+    >
+      <Heading
+        className={`leading-[1.02] text-[var(--irene-paper)] ${
+          Heading === "h1"
+            ? "bodoni-poster -ml-[0.02em] text-[clamp(4rem,9vw,10rem)] tracking-[-0.03em]"
+            : "bodoni-title text-[clamp(2rem,3.2vw,3rem)] tracking-[-0.015em]"
+        }`}
+      >
         {heading}
-      </h3>
-      <p className="mt-2 max-w-[32.5rem] text-[0.875rem] leading-relaxed text-[var(--irene-steel)]">
+      </Heading>
+      <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-pretty text-[var(--irene-paper)]/85">
         {caption}
       </p>
     </div>
   );
-}
-
-export function useTapCaption() {
-  const start = useRef<{ x: number; y: number } | null>(null);
-
-  const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
-    start.current = { x: event.clientX, y: event.clientY };
-  };
-
-  const onPointerUp = (event: React.PointerEvent<HTMLElement>) => {
-    const origin = start.current;
-    start.current = null;
-    if (!origin) return;
-    const dx = Math.abs(event.clientX - origin.x);
-    const dy = Math.abs(event.clientY - origin.y);
-    if (dx > 8 || dy > 8) return;
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      return;
-    }
-    const slide = event.currentTarget;
-    slide.dataset.open = slide.dataset.open === "true" ? "false" : "true";
-  };
-
-  return { onPointerDown, onPointerUp };
 }
 
 export function SlideShell({
@@ -57,7 +54,7 @@ export function SlideShell({
     <section
       id={id}
       data-slide
-      className={`irene-slide relative w-full shrink-0 md:h-dvh md:snap-start md:snap-always ${className}`}
+      className={`irene-slide relative w-full shrink-0 md:h-dvh ${className}`}
     >
       {children}
     </section>
