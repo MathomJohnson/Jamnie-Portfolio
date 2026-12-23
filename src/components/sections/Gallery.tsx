@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading, SectionRule } from "@/components/SectionHeading";
 import { work } from "@/lib/content";
 import { projects, type Project } from "@/lib/projects";
 
 export function Gallery() {
   return (
     <Section id="work">
+      <SectionRule />
       <SectionHeading section="work" title={work.title} />
       <p className="label mt-4">{work.disciplines.join(" · ")}</p>
 
@@ -41,7 +42,7 @@ function ProjectTile({ project, number }: { project: Project; number: string }) 
       <div className="flex items-baseline justify-between gap-6 pt-4">
         <h3 className="flex items-baseline gap-3">
           <span className="text-sm whitespace-nowrap text-soft">{number} —</span>{" "}
-          <span className="link-underline bodoni-text text-[1.3125rem] leading-tight sm:text-2xl">{project.title}</span>
+          <span className="link-underline [--underline-y:100%] bodoni-text pb-1 text-[1.3125rem] leading-tight sm:text-2xl">{project.title}</span>
         </h3>
         <p className="text-sm text-soft">{project.year}</p>
       </div>

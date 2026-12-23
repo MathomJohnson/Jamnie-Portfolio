@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { closeW } from "@/components/closeW";
 import { ResumeLinks } from "@/components/ResumeLinks";
 import { Section } from "@/components/Section";
 import { hero, site } from "@/lib/content";
@@ -14,12 +15,12 @@ export function Hero() {
             <h1
               id="hero-title"
               aria-label={site.name}
-              className="-mt-[0.075em] -ml-[0.008em] bodoni-poster text-[clamp(4rem,20.5vw,7rem)] leading-[0.94] tracking-[-0.035em] md:text-[clamp(5rem,11vw,12rem)]"
+              className="-mt-[0.075em] -ml-[0.008em] [--w-close:-0.05em] bodoni-poster text-[clamp(4rem,20.5vw,7rem)] leading-[0.94] tracking-[-0.035em] md:text-[clamp(5rem,11vw,12rem)]"
             >
               {[first, last].map((word, i) => (
                 <span key={word} aria-hidden className="hero-line block overflow-clip">
                   <span className="block" style={{ animationDelay: `${i * 90}ms` }}>
-                    {word}
+                    {closeW(word)}
                   </span>
                 </span>
               ))}

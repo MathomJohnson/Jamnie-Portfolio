@@ -29,7 +29,9 @@ export function ProjectHeader({
       >
         <Link href="/#work" className="group flex h-11 items-center gap-3 text-sm">
           <ArrowLeft className="transition-transform duration-300 group-hover:-translate-x-1" />
-          Selected Works
+          <span>
+            <span className="max-sm:hidden">Selected </span>Works
+          </span>
         </Link>
         {children}
         <Link href="/" className="flex h-11 items-center bodoni-text text-lg whitespace-nowrap">

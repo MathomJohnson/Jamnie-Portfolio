@@ -6,7 +6,7 @@ export function PlaceholderProject({ project }: { project: Project }) {
   return (
     <>
       <ProjectHeader />
-      <main className="page-gutter flex min-h-dvh flex-col justify-center pt-[var(--header-h)]">
+      <main id="main" className="page-gutter flex min-h-dvh flex-col justify-center pt-[var(--header-h)]">
         <h1 className="bodoni-poster text-[clamp(3rem,9vw,8rem)] leading-none tracking-[-0.03em]">
           {project.title}
         </h1>

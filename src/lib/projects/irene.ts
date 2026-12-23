@@ -7,6 +7,8 @@ export type IrenePanel = {
   alt: string;
   width: number;
   height: number;
+  /** Which row of the slide the drawing sits in on desktop. */
+  row?: number;
 };
 
 export type IreneSlide = {
@@ -20,7 +22,6 @@ export type IreneSlide = {
   width?: number;
   height?: number;
   contain?: boolean;
-  layout?: "thirds" | "split";
   panels?: readonly IrenePanel[];
 };
 
@@ -36,7 +37,7 @@ export const ireneSlides: IreneSlide[] = [
     kind: "image",
     heading: "Irene",
     caption:
-      "This is Irene. Six floors of red steel and glass, built around a single idea I couldn't let go of, a mass that reads as powerful the moment you see it. Dense and industrial, with a form that never softens itself.",
+      "This is Irene. Six floors of red steel and glass, built around a single idea I couldn’t let go of, a mass that reads as powerful the moment you see it. Dense and industrial, with a form that never softens itself.",
     alt: "Front view of Irene, six floors of red steel and glass with a recessed curved balcony",
     src: "/images/projects/irene/front.webp",
     width: 1393,
@@ -64,7 +65,7 @@ export const ireneSlides: IreneSlide[] = [
     kind: "crossfade",
     heading: "The Balcony",
     caption:
-      "Most balconies cantilever outward into the site. Hers curve back into the building instead. It's a quieter move than the rest of the project, recessed and inward curving, hugging the facade rather than extending away from it. I think it's the most honest structural moment in the building, and probably the one people notice the least.",
+      "Most balconies cantilever outward into the site. Hers curve back into the building instead. It’s a quieter move than the rest of the project, recessed and inward curving, hugging the facade rather than extending away from it. I think it’s the most honest structural moment in the building, and probably the one people notice the least.",
     alt: "Recessed balcony of Irene, curving back into the facade",
     sources: [
       "/images/projects/irene/balcony-01.webp",
@@ -99,7 +100,6 @@ export const ireneSlides: IreneSlide[] = [
   {
     id: "units",
     kind: "panels",
-    layout: "thirds",
     heading: "Typical Units",
     caption: "Level 02 — typical units.",
     panels: [
@@ -118,6 +118,7 @@ export const ireneSlides: IreneSlide[] = [
         alt: "Unit B plan",
         width: 2907,
         height: 1061,
+        row: 2,
       },
       {
         label: "Unit C",
@@ -132,7 +133,6 @@ export const ireneSlides: IreneSlide[] = [
   {
     id: "elevations",
     kind: "panels",
-    layout: "split",
     heading: "Elevations",
     caption: "Bay elevation and the full facade.",
     panels: [
@@ -159,7 +159,7 @@ export const ireneSlides: IreneSlide[] = [
     kind: "spec",
     heading: "Storefront Glazing",
     caption:
-      "Storefront glazing follows a 15'-0\" floor to floor rhythm, 13' of glass per level under a 2' spandrel band, organized into alternating 8'-9\" and 6'-3\" vertical bays across the facade.",
+      "Storefront glazing follows a 15′-0″ floor to floor rhythm, 13′ of glass per level under a 2′ spandrel band, organized into alternating 8′-9″ and 6′-3″ vertical bays across the facade.",
   },
 ];
 
@@ -168,7 +168,9 @@ export const ireneTurntable = {
   frameCount: 48,
   framePad: 2,
   frameExt: "webp",
-  poster: "/images/projects/irene/side-angle.webp",
+  aspect: 2400 / 1629,
+  // The first frame, so nothing jumps when the rest have loaded.
+  poster: "/turntables/irene-turntable/01.webp",
   alt: "Drag to rotate a 360-degree view of Irene",
   sensitivity: 8,
 } as const;
@@ -177,7 +179,7 @@ export const ireneGlazingSpec = {
   heading: "Storefront Glazing",
   sheet: "Sheet A-301",
   rhythm:
-    "Storefront glazing follows a 15'-0\" floor to floor rhythm, 13' of glass per level under a 2' spandrel band, organized into alternating 8'-9\" and 6'-3\" vertical bays across the facade.",
+    "Storefront glazing follows a 15′-0″ floor to floor rhythm, 13′ of glass per level under a 2′ spandrel band, organized into alternating 8′-9″ and 6′-3″ vertical bays across the facade.",
   items: [
     { label: "Glass", body: "Frosted storefront glazing, Revit storefront system" },
     { label: "Mullions", body: "Bright silver steel, exposed bar spacing" },

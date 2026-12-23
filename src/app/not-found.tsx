@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <ProjectHeader />
-      <main className="page-gutter flex min-h-dvh flex-col justify-center pt-[var(--header-h)]">
+      <main id="main" className="page-gutter flex min-h-dvh flex-col justify-center pt-[var(--header-h)]">
         <h1 className="bodoni-poster text-[clamp(2.75rem,7vw,6rem)] leading-none tracking-[-0.02em]">
           Page not found
         </h1>

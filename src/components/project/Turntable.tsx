@@ -4,6 +4,7 @@ import { animate } from "motion";
 import { useReducedMotion } from "motion/react";
 import NextImage from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Rotate } from "@/components/icons";
 import {
   angleFromIndex,
   frameIndexFromDrag,
@@ -19,10 +20,11 @@ type TurntableProps = {
   poster: string;
   alt: string;
   sensitivity?: number;
+  /** Width over height of the frames. Anything else would stretch the building. */
+  aspect: number;
 };
 
 const INTENT_PX = 8;
-const ASPECT = 360 / 640;
 
 export function Turntable({
   frameDir,
@@ -32,6 +34,7 @@ export function Turntable({
   poster,
   alt,
   sensitivity = 8,
+  aspect,
 }: TurntableProps) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function Turntable({
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cssWidth = root.clientWidth;
-    const cssHeight = cssWidth * ASPECT;
+    const cssHeight = cssWidth / aspect;
     canvas.width = Math.max(1, Math.round(cssWidth * dpr));
     canvas.height = Math.max(1, Math.round(cssHeight * dpr));
 
@@ -133,7 +136,7 @@ export function Turntable({
       if (loadGenRef.current === gen) inFlightRef.current = false;
       window.clearTimeout(timeoutId);
     }
-  }, [draw, frameCount, frameDir, frameExt, framePad]);
+  }, [aspect, draw, frameCount, frameDir, frameExt, framePad]);
 
   // Load as soon as the project page mounts and keep frames until it unmounts,
   // so the slide is ready on first scroll and never reloads on revisit.
@@ -278,7 +281,7 @@ export function Turntable({
     <div ref={rootRef} className="w-full">
       <div
         className={`relative w-full ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
-        style={{ aspectRatio: "16 / 9", touchAction: "pan-y" }}
+        style={{ aspectRatio: aspect, touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -289,7 +292,7 @@ export function Turntable({
           alt={ready ? "" : alt}
           fill
           sizes="(max-width: 1440px) 100vw, 1440px"
-          className={`object-cover ${ready ? "opacity-0" : "opacity-100"}`}
+          className={`turntable-feather object-cover ${ready ? "opacity-0" : "opacity-100"}`}
         />
         <canvas
           ref={canvasRef}
@@ -301,7 +304,7 @@ export function Turntable({
           aria-valuenow={angle}
           aria-valuetext={`Rotated ${angle} degrees`}
           aria-hidden={ready ? undefined : true}
-          className={`absolute inset-0 h-full w-full touch-pan-y ${ready ? "opacity-100" : "opacity-0"}`}
+          className={`turntable-feather absolute inset-0 h-full w-full touch-pan-y ${ready ? "opacity-100" : "opacity-0"}`}
           onKeyDown={onKeyDown}
         />
         {status === "loading" && !ready ? (
@@ -310,11 +313,12 @@ export function Turntable({
             style={{ width: `${Math.round(progress * 100)}%` }}
           />
         ) : null}
-        {/* Top-right overlay so it never meets the bottom slide caption; gutter matches SlideCaption. */}
-        <p className="pointer-events-none absolute right-0 bottom-full page-gutter py-3 text-[0.8125rem] text-[var(--irene-steel)] lg:top-20 lg:bottom-auto">
-          {caption}
-        </p>
       </div>
+      {/* Under the view on phones; bottom right of the slide, level with its caption, on desktop. */}
+      <p className="page-gutter pointer-events-none flex items-center gap-3 pt-3 text-sm text-[var(--irene-paper)]/85 md:absolute md:right-0 md:bottom-10 md:z-10 md:pt-0">
+        {ready ? <Rotate /> : null}
+        {caption}
+      </p>
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>

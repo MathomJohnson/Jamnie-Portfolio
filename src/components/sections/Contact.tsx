@@ -1,7 +1,7 @@
 import { ActionLink } from "@/components/ActionLink";
 import { ResumeLinks } from "@/components/ResumeLinks";
 import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading, SectionRule } from "@/components/SectionHeading";
 import { contact, site } from "@/lib/content";
 
 export function Contact() {
@@ -15,8 +15,9 @@ export function Contact() {
       </blockquote>
 
       <div className="relative">
-        <SectionHeading section="contact" title={contact.title} midPage />
-        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
+        <SectionRule midPage />
+        <SectionHeading section="contact" title={contact.title} />
+        <div className="mt-6 flex flex-wrap items-center max-sm:flex-col max-sm:items-start gap-x-8 gap-y-2 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
           <ActionLink href={`mailto:${site.email}`}>Email me</ActionLink>
           <ResumeLinks variant="text" />
         </div>
@@ -26,7 +27,7 @@ export function Contact() {
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
-        <a href={`mailto:${site.email}`} className="link-underline flex h-8 items-center self-start text-ink">
+        <a href={`mailto:${site.email}`} className="link-underline flex h-11 items-center self-start text-ink">
           {site.email}
         </a>
       </footer>

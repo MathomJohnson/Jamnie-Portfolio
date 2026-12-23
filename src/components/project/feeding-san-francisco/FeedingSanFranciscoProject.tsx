@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/icons";
 import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading, SectionRule } from "@/components/SectionHeading";
 import type { Project } from "@/lib/projects";
 import {
   fsfCopy as copy,
@@ -23,7 +23,7 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
     <div style={{ "--accent": project.palette.accent } as React.CSSProperties}>
       <ProjectHeader />
 
-      <main>
+      <main id="main">
         <Section id="overview">
           <div className="grid flex-1 grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
             <div>
@@ -51,23 +51,23 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
           </div>
         </Section>
 
-        <Sheet id="system" title="A Designed System">
-          <div className="md:col-span-7">
+        <Sheet id="system">
+          <SheetText id="system" title="A Designed System" className="md:col-span-7">
             <p className={lede}>{copy.system[0]}</p>
             <p className={`mt-6 max-w-[42rem] ${body}`}>{copy.system[1]}</p>
-          </div>
+          </SheetText>
           <Figure image={img.system} fig="1" label="The system" className="md:col-span-5" />
         </Sheet>
 
-        <Sheet id="question" title="One Question">
-          <div className="md:col-span-8">
+        <Sheet id="question">
+          <SheetText id="question" title="One Question" className="md:col-span-8">
             <p className={body}>{copy.questionIntro}</p>
             <p
               className={`mt-3 bodoni-title text-[clamp(2rem,4vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-balance italic ${accent}`}
             >
               {copy.question}
             </p>
-            <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               {copy.boxes.map((box) => (
                 <div key={box.size} className="border-t border-ink pt-4">
                   <dt className="flex items-baseline justify-between font-medium">
@@ -79,7 +79,7 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
               ))}
             </dl>
             <p className={`mt-8 max-w-[36rem] ${body}`}>{copy.questionClose}</p>
-          </div>
+          </SheetText>
           <Figure
             image={img.openBox}
             fig="2"
@@ -89,13 +89,14 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
           />
         </Sheet>
 
-        <Sheet id="identity" title="Identity">
-          <div className="md:col-span-5">
+        <Sheet id="identity">
+          <SheetText id="identity" title="Identity" className="md:col-span-5">
             <p className={lede}>{copy.identity[0]}</p>
             <p className={`mt-6 ${body}`}>{copy.identity[1]}</p>
-          </div>
+          </SheetText>
           <figure className="md:col-span-7">
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+            {/* Two across on phones, where the sticker moves up beside the third card. */}
+            <div className="grid grid-flow-dense grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               {img.cards.map((card) => (
                 <Image
                   key={card.src}
@@ -103,37 +104,37 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
                   alt={card.alt}
                   width={card.width}
                   height={card.height}
-                  sizes="(min-width: 768px) 18vw, 30vw"
+                  sizes="(min-width: 768px) 18vw, 45vw"
                   className="h-auto w-full"
                 />
               ))}
               <div className="relative col-span-2 aspect-[2/1] overflow-hidden">
-                <Image src={img.tissue.src} alt={img.tissue.alt} fill sizes="(min-width: 768px) 36vw, 60vw" className="object-cover" />
+                <Image src={img.tissue.src} alt={img.tissue.alt} fill sizes="(min-width: 768px) 36vw, 90vw" className="object-cover" />
               </div>
               <div className="relative bg-[var(--accent)]">
-                <Image src={img.thankYou.src} alt={img.thankYou.alt} fill sizes="(min-width: 768px) 18vw, 30vw" className="object-contain" />
+                <Image src={img.thankYou.src} alt={img.thankYou.alt} fill sizes="(min-width: 768px) 18vw, 45vw" className="object-contain" />
               </div>
             </div>
             <Caption fig="3" label="Cards, sticker, tissue" />
           </figure>
         </Sheet>
 
-        <Sheet id="hands" title="Many Hands">
-          <div className="md:col-span-5">
+        <Sheet id="hands">
+          <SheetText id="hands" title="Many Hands" className="md:col-span-5">
             <Count value="30" label="boxes from a single event" />
             <p className={`mt-8 ${lede}`}>{copy.hands}</p>
-          </div>
-          <div className="grid w-full max-w-[min(100%,calc((100dvh-15rem)*1.5))] grid-cols-2 gap-4 md:col-span-7 md:justify-self-end">
+          </SheetText>
+          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*1.5))] grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4 md:col-span-7 md:justify-self-end">
             <Figure image={img.transport} fig="4" label="Packed for transport" />
             <Figure image={img.stickerBox} fig="5" label="Sealed" />
           </div>
         </Sheet>
 
-        <Sheet id="ninety" title="Ninety Boxes">
-          <div className="md:col-span-4">
+        <Sheet id="ninety">
+          <SheetText id="ninety" title="Ninety Boxes" className="md:col-span-4">
             <Count value="90" label="curated resource boxes" />
             <p className={`mt-8 ${lede}`}>{copy.ninety}</p>
-          </div>
+          </SheetText>
           <Figure
             image={img.boxWall}
             fig="6"
@@ -143,22 +144,29 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
           />
         </Sheet>
 
-        <Sheet id="kitchen" title="Mother Brown’s Kitchen">
-          <p className={`md:col-span-4 ${lede}`}>{copy.kitchen}</p>
+        <Sheet id="kitchen">
+          <SheetText id="kitchen" title="Mother Brown’s Kitchen" className="md:col-span-4">
+            <p className={lede}>{copy.kitchen}</p>
+          </SheetText>
           {/* Column widths follow each photo's aspect ratio so both render at the same height. */}
-          <div className="grid w-full max-w-[min(100%,calc((100dvh-15rem)*2.08))] grid-cols-[9fr_16fr] gap-4 md:col-span-8 md:justify-self-end">
+          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*2.08))] grid-cols-1 gap-8 sm:grid-cols-[9fr_16fr] sm:gap-4 md:col-span-8 md:justify-self-end">
             <Figure image={img.distribution} fig="7" label="On site" />
             <Figure image={img.recipient} fig="8" label="Received" />
           </div>
         </Sheet>
 
         <Section id="we" className="lg:pb-4">
-          <SectionHeading section="we" title="We" size="small" />
-          <div className="flex flex-1 flex-col justify-end py-10 lg:pb-14">
-            <p className="max-w-[46rem] text-[clamp(1.25rem,1.9vw,1.75rem)] leading-[1.5] tracking-[-0.01em] text-pretty lg:ml-[33.333%]">
-              {copy.closing}
-            </p>
-            <p className="mt-8 bodoni-title text-3xl italic lg:ml-[33.333%]">{copy.signature}</p>
+          <SectionRule />
+          <div className="grid flex-1 grid-cols-1 content-center gap-8 pb-12 lg:grid-cols-12 lg:items-baseline lg:gap-x-10">
+            <div className="lg:col-span-4">
+              <SectionHeading section="we" title="We" />
+            </div>
+            <div className="lg:col-span-8">
+              <p className="max-w-[48rem] text-[clamp(1.25rem,2.1vw,2rem)] leading-[1.45] tracking-[-0.01em] text-pretty">
+                {copy.closing}
+              </p>
+              <p className="mt-8 bodoni-title text-3xl italic">{copy.signature}</p>
+            </div>
           </div>
           <footer className="flex justify-end border-t border-rule pt-2">
             <Link href={fsfNext.href} className="group flex h-12 items-center gap-3 text-[0.9375rem] font-medium">
@@ -172,15 +180,34 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
   );
 }
 
-/** A standard sheet: heading at the top, then a 12-column row standing on the bottom margin. */
-function Sheet({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+/** A standard sheet: a 12-column row, text and picture level at the top, centred on the screen. */
+function Sheet({ id, children }: { id: string; children: ReactNode }) {
   return (
     <Section id={id}>
-      <SectionHeading section={id} title={title} size="small" />
-      <div className="mt-8 grid flex-1 grid-cols-1 content-end items-end gap-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
+      <SectionRule />
+      <div className="grid flex-1 grid-cols-1 content-center items-start gap-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
         {children}
       </div>
     </Section>
+  );
+}
+
+function SheetText({
+  id,
+  title,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  className: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <SectionHeading section={id} title={title} size="small" />
+      <div className="mt-7 lg:mt-9">{children}</div>
+    </div>
   );
 }
 
@@ -197,8 +224,7 @@ function Count({ value, label }: { value: string; label: string }) {
 
 function Caption({ fig, label }: { fig: string; label: string }) {
   return (
-    // Desktop only: phones get the images alone, for a compact layout.
-    <figcaption className="mt-3 hidden gap-3 text-[0.8125rem] text-soft sm:flex">
+    <figcaption className="mt-3 flex gap-3 text-[0.8125rem] text-soft">
       <span className="whitespace-nowrap">Fig. {fig}</span>
       <span className="text-ink">{label}</span>
     </figcaption>

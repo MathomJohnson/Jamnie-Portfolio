@@ -1,11 +1,10 @@
+import { closeW } from "@/components/closeW";
+
 type SectionHeadingProps = {
   /** Id of the enclosing Section, which this heading names. */
   section: string;
   title: string;
   size?: "large" | "small";
-  /** At the top of a screen the header's own line does this job on desktop, so it is hidden. */
-  midPage?: boolean;
-  className?: string;
 };
 
 const sizes = {
@@ -13,26 +12,24 @@ const sizes = {
   small: "text-[clamp(2rem,3.2vw,3rem)] tracking-[-0.015em]",
 };
 
-/** A hairline that draws itself as the section arrives, then the title set in Bodoni. */
-export function SectionHeading({
-  section,
-  title,
-  size = "large",
-  midPage = false,
-  className = "",
-}: SectionHeadingProps) {
+export function SectionHeading({ section, title, size = "large" }: SectionHeadingProps) {
   return (
-    <div className={className}>
-      <div
-        aria-hidden
-        className={`mb-5 h-px w-full bg-rule lg:mb-7 ${midPage ? "" : "draw-rule lg:hidden"}`}
-      />
-      <h2
-        id={`${section}-title`}
-        className={`bodoni-title leading-[1.05] text-balance ${sizes[size]}`}
-      >
-        {title}
-      </h2>
-    </div>
+    <h2
+      id={`${section}-title`}
+      className={`bodoni-title leading-[1.05] text-balance ${sizes[size]}`}
+    >
+      {closeW(title)}
+    </h2>
+  );
+}
+
+/** A hairline above a section that draws itself as the section arrives. At the top of a
+    screen the header's own line does this job on desktop, so only a `midPage` one shows there. */
+export function SectionRule({ midPage = false }: { midPage?: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className={`mb-5 h-px w-full shrink-0 bg-rule lg:mb-7 ${midPage ? "" : "draw-rule lg:hidden"}`}
+    />
   );
 }

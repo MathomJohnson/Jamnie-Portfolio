@@ -3,7 +3,7 @@ import { Bodoni_Moda, Inter } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-// `opsz` lets the browser pick the fine-hairline display cut at large sizes.
+// `opsz` is the optical-size axis that the bodoni-* utilities in globals.css set.
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
   subsets: ["latin"],
@@ -44,7 +44,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${bodoni.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-paper text-ink">{children}</body>
+      <body className="min-h-full bg-paper text-ink">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-ink px-5 py-3 text-sm font-medium text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

@@ -7,6 +7,8 @@ type SlideCaptionProps = {
   as?: "h1" | "h2";
   /** Over a photo the caption gets a scrim; beside a drawing it sits in its own column. */
   placement?: "over" | "beside" | "below";
+  /** Follows the caption text. */
+  children?: ReactNode;
 };
 
 const placements = {
@@ -20,6 +22,7 @@ export function SlideCaption({
   caption,
   as: Heading = "h2",
   placement = "over",
+  children,
 }: SlideCaptionProps) {
   return (
     <div
@@ -37,6 +40,7 @@ export function SlideCaption({
       <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-pretty text-[var(--irene-paper)]/85">
         {caption}
       </p>
+      {children}
     </div>
   );
 }
@@ -54,7 +58,7 @@ export function SlideShell({
     <section
       id={id}
       data-slide
-      className={`irene-slide relative w-full shrink-0 md:h-dvh ${className}`}
+      className={`irene-slide relative w-full shrink-0 max-md:scroll-mt-[var(--header-h)] md:h-dvh ${className}`}
     >
       {children}
     </section>

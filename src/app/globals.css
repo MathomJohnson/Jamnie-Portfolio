@@ -40,6 +40,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* On large monitors text and spacing grow with the display type. */
+@media (min-width: 1680px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 125%;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   font-optical-sizing: auto;
@@ -58,7 +71,7 @@ body {
 }
 
 /* Shared left and right margin, capped so ultrawide screens keep the composition. */
-.page-gutter {
+@utility page-gutter {
   padding-inline: var(--gutter);
 }
 
@@ -97,7 +110,7 @@ body {
 
 /* An underline that draws in on hover or focus and stays for the current section. */
 .link-underline {
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 var(--underline-y, calc(50% + 0.85em)) / 0 1px no-repeat;
   transition: background-size 0.4s var(--ease-out-expo);
 }
 
@@ -236,6 +249,18 @@ html:has(.project-irene) body {
 
 .irene-slide-brick {
   background: var(--irene-brick);
+}
+
+/* The turntable's slide takes the frames' own black, and their edges fade, so no join shows. */
+.irene-slide-render {
+  background: #0e0e0c;
+}
+
+.turntable-feather {
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, #000 98.5%, transparent);
+  mask-composite: intersect;
 }
 
 /* Drawings are black on white; the page is not. */

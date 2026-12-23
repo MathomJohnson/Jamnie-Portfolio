@@ -1,93 +1,73 @@
 "use client";
 
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 type SlideDeckProps = {
   children: ReactNode;
   onActiveChange: (index: number) => void;
 };
 
+const allSlides = () => Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
+
+/** Smooth or instant is left to CSS, which knows about reduced motion. */
+export function scrollToSlide(index: number) {
+  allSlides()[index]?.scrollIntoView({ block: "start" });
+}
+
+const forwardKeys = ["ArrowDown", "ArrowRight", "PageDown", " "];
+const backKeys = ["ArrowUp", "ArrowLeft", "PageUp"];
+
 export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
   const scrollerRef = useRef<HTMLElement>(null);
 
-  const slides = useCallback(() => {
-    const root = scrollerRef.current;
-    if (!root) return [] as HTMLElement[];
-    return Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
-  }, []);
-
+  // The current slide is the one crossing the middle of the screen. That holds both for the
+  // desktop deck and for phones, where slides vary in height and the page itself scrolls.
   useEffect(() => {
-    const root = scrollerRef.current;
-    if (!root) return;
-
-    const observed = slides();
+    const slides = allSlides();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const index = slides().findIndex((el) => el.id === visible.target.id);
-        if (index >= 0) onActiveChange(index);
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) onActiveChange(slides.indexOf(current.target as HTMLElement));
       },
-      { root, threshold: [0.35, 0.55, 0.75] },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
-
-    observed.forEach((el) => observer.observe(el));
+    slides.forEach((slide) => observer.observe(slide));
     return () => observer.disconnect();
-  }, [onActiveChange, slides]);
+  }, [onActiveChange]);
 
   useEffect(() => {
     const root = scrollerRef.current;
     if (!root) return;
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented) return;
-      const keys = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "];
-      if (!keys.includes(event.key)) return;
-      if (
-        event.target instanceof HTMLElement &&
-        (event.target.tagName === "INPUT" ||
-          event.target.tagName === "TEXTAREA" ||
-          event.target.isContentEditable)
-      ) {
-        return;
-      }
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      const forward = forwardKeys.includes(event.key);
+      if (!forward && !backKeys.includes(event.key)) return;
+      // An enlarged drawing uses these keys to move around.
+      if (document.querySelector("dialog[open]")) return;
       // Space presses the focused button; it must not also change slides.
       if (event.key === " " && event.target instanceof HTMLButtonElement) return;
+      // Phones and narrow windows scroll the page normally.
+      if (root.scrollHeight <= root.clientHeight) return;
 
-      const items = slides();
-      if (items.length === 0) return;
-
-      const current = items.reduce((best, el) => {
-        const top = Math.abs(el.offsetTop - root.scrollTop);
-        const bestTop = Math.abs(best.offsetTop - root.scrollTop);
-        return top < bestTop ? el : best;
-      }, items[0]);
-
-      const index = items.indexOf(current);
-      const forward =
-        event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ";
-      const nextIndex = forward
-        ? Math.min(items.length - 1, index + 1)
-        : Math.max(0, index - 1);
+      const slides = allSlides();
+      const distance = (slide: HTMLElement) => Math.abs(slide.offsetTop - root.scrollTop);
+      const current = slides.reduce(
+        (best, slide, index) => (distance(slide) < distance(slides[best]) ? index : best),
+        0,
+      );
 
       event.preventDefault();
-      items[nextIndex]?.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToSlide(Math.min(slides.length - 1, Math.max(0, current + (forward ? 1 : -1))));
     };
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [slides]);
+  }, []);
 
   return (
     <main
+      id="main"
       ref={scrollerRef}
       className="irene-scroller overflow-x-hidden pt-[var(--header-h)] md:h-dvh md:overflow-y-auto md:pt-0"
     >

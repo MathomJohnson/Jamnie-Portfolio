@@ -60,9 +60,12 @@ export function CrossfadeSlide({ slide }: { slide: IreneSlide }) {
         <div
           role="group"
           aria-label="Balcony views"
-          className="page-gutter absolute right-0 z-20 flex max-md:top-[calc(100vw/var(--ar))] md:bottom-7"
+          className="page-gutter absolute right-0 z-20 flex items-center text-sm max-md:top-[calc(100vw/var(--ar))] md:bottom-7"
           style={{ "--ar": (slide.width ?? 1) / (slide.height ?? 1) } as React.CSSProperties}
         >
+          <span aria-hidden className="mr-2 text-[var(--irene-paper)]/85">
+            View
+          </span>
           {sources.map((src, index) => (
             <button
               key={src}

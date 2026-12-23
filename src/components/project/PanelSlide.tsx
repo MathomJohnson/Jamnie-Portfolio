@@ -2,11 +2,22 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { IrenePanel, IreneSlide } from "@/lib/projects/irene";
 import { SlideCaption, SlideShell } from "@/components/project/slide-shared";
+import { ZoomableDrawing } from "@/components/project/ZoomableDrawing";
+import type { IrenePanel, IreneSlide } from "@/lib/projects/irene";
 
-const COLUMN_GAP = 32;
+const GAP = 32;
 
+function groupByRow(panels: readonly IrenePanel[]) {
+  const rows = new Map<number, IrenePanel[]>();
+  for (const panel of panels) {
+    const row = panel.row ?? 1;
+    rows.set(row, [...(rows.get(row) ?? []), panel]);
+  }
+  return [...rows.values()];
+}
+
+/** The largest single scale at which every drawing fits, so sizes can be compared by eye. */
 function useSharedScale(panels: readonly IrenePanel[]) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -15,25 +26,28 @@ function useSharedScale(panels: readonly IrenePanel[]) {
     const frame = frameRef.current;
     if (!frame) return;
 
+    const media = window.matchMedia("(min-width: 768px)");
+    const rows = groupByRow(panels);
+
     const measure = () => {
       const style = getComputedStyle(frame);
-      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-      const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      const innerW = frame.clientWidth - padX;
-      const innerH = frame.clientHeight - padY;
-      const captions = frame.querySelectorAll("figcaption");
-      const labelH = captions[0]?.getBoundingClientRect().height ?? 48;
-      const stacked = !window.matchMedia("(min-width: 768px)").matches;
-      const count = panels.length;
+      const innerW =
+        frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const innerH =
+        frame.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const labelH = frame.querySelector("figcaption")?.getBoundingClientRect().height ?? 48;
 
       // Stacked (phones) the slide grows with its content, so only width limits the scale.
-      const next = stacked
-        ? innerW / Math.max(...panels.map((panel) => panel.width))
-        : Math.min(
-            (innerW - COLUMN_GAP * (count - 1)) /
-              panels.reduce((sum, panel) => sum + panel.width, 0),
-            (innerH - labelH) / Math.max(...panels.map((panel) => panel.height)),
-          );
+      const next = media.matches
+        ? Math.min(
+            ...rows.map(
+              (row) =>
+                (innerW - GAP * (row.length - 1)) / row.reduce((sum, panel) => sum + panel.width, 0),
+            ),
+            (innerH - labelH * rows.length - GAP * (rows.length - 1)) /
+              rows.reduce((sum, row) => sum + Math.max(...row.map((panel) => panel.height)), 0),
+          )
+        : innerW / Math.max(...panels.map((panel) => panel.width));
 
       setScale(Number.isFinite(next) && next > 0 ? next : 0);
     };
@@ -41,7 +55,6 @@ function useSharedScale(panels: readonly IrenePanel[]) {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
-    const media = window.matchMedia("(min-width: 768px)");
     media.addEventListener("change", measure);
     return () => {
       observer.disconnect();
@@ -52,82 +65,59 @@ function useSharedScale(panels: readonly IrenePanel[]) {
   return { frameRef, scale };
 }
 
-function PlanLabel({ panel }: { panel: IrenePanel }) {
-  return (
-    <figcaption className="mb-3 flex flex-col items-center gap-1.5 text-center">
-      <span className="bodoni-text text-[clamp(1.375rem,2vw,1.75rem)] leading-none text-[var(--irene-paper)]">
-        {panel.label}
-      </span>
-      <span className="text-[0.8125rem] text-[var(--irene-steel)]">
-        {panel.sheet}
-      </span>
-    </figcaption>
-  );
-}
-
-function UniformPlans({ panels }: { panels: readonly IrenePanel[] }) {
-  const { frameRef, scale } = useSharedScale(panels);
-
-  return (
-    <div
-      ref={frameRef}
-      className="flex min-h-0 flex-1 items-center page-gutter justify-center pt-8 md:pt-28 md:pb-36"
-    >
-      <div className="flex flex-col items-center gap-5 md:flex-row md:items-start md:gap-8">
-        {panels.map((panel) => {
-          const width = Math.floor(panel.width * scale);
-          const height = Math.floor(panel.height * scale);
-          return (
-            <figure key={panel.sheet} className="flex flex-col items-center" style={{ width }}>
-              <PlanLabel panel={panel} />
-              <Image
-                src={panel.src}
-                alt={panel.alt}
-                width={panel.width}
-                height={panel.height}
-                sizes="40vw"
-                style={{ width, height }}
-                className="irene-line-art max-w-none"
-              />
-            </figure>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
+/** Several drawings at one scale, standing on a shared line with their titles beneath. */
 export function PanelSlide({ slide }: { slide: IreneSlide }) {
   const panels = slide.panels ?? [];
-  const uniform = slide.layout === "thirds";
+  const { frameRef, scale } = useSharedScale(panels);
+  const columns = Math.max(1, ...groupByRow(panels).map((row) => row.length));
 
   return (
     <SlideShell id={`slide-${slide.id}`}>
       <div className="relative flex w-full flex-col md:h-full">
-        {uniform ? (
-          <UniformPlans panels={panels} />
-        ) : (
-          <div className="grid min-h-0 flex-1 page-gutter gap-8 pt-8 md:grid-cols-[0.55fr_1fr] md:grid-rows-1 md:gap-10 md:pt-28 md:pb-44">
-            {panels.map((panel) => (
-              <figure key={panel.sheet} className="flex min-h-0 min-w-0 flex-col">
-                <PlanLabel panel={panel} />
-                <div
-                  className="relative min-h-0 flex-1 max-md:max-h-[65svh] max-md:aspect-[var(--ar)]"
-                  style={{ "--ar": `${panel.width} / ${panel.height}` } as React.CSSProperties}
+        <div
+          ref={frameRef}
+          className="page-gutter flex min-h-0 flex-1 items-center justify-center pt-8 max-md:pb-6 lg:items-end md:pt-[calc(var(--header-h)+2rem)] md:pb-44 lg:pb-10 lg:pl-[36%]"
+        >
+          <div
+            className="flex flex-col gap-8 md:grid md:items-end"
+            style={{ gridTemplateColumns: `repeat(${columns}, max-content)` }}
+          >
+            {panels.map((panel) => {
+              const width = Math.floor(panel.width * scale);
+              const height = Math.floor(panel.height * scale);
+              const alone = panels.filter((other) => other.row === panel.row).length === 1;
+              return (
+                <figure
+                  key={panel.sheet}
+                  style={{ gridRow: panel.row ?? 1, gridColumn: alone ? "1 / -1" : undefined }}
                 >
-                  <Image
+                  <ZoomableDrawing
                     src={panel.src}
                     alt={panel.alt}
-                    fill
-                    sizes="(min-width: 768px) 55vw, 100vw"
-                    className="object-contain irene-line-art"
-                  />
-                </div>
-              </figure>
-            ))}
+                    width={panel.width}
+                    height={panel.height}
+                    label={panel.label}
+                    style={{ width, height }}
+                  >
+                    <Image
+                      src={panel.src}
+                      alt={panel.alt}
+                      width={panel.width}
+                      height={panel.height}
+                      sizes="(min-width: 768px) 40vw, 90vw"
+                      className="irene-line-art h-full w-full max-w-none"
+                    />
+                  </ZoomableDrawing>
+                  <figcaption className="flex items-baseline gap-3 pt-3">
+                    <span className="bodoni-text text-xl leading-none">{panel.label}</span>
+                    <span className="text-[0.8125rem] text-[var(--irene-steel)]">{panel.sheet}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
-        )}
-        <SlideCaption heading={slide.heading} caption={slide.caption} placement="below" />
+        </div>
+        <SlideCaption heading={slide.heading} caption={slide.caption} placement="beside" />
       </div>
     </SlideShell>
   );

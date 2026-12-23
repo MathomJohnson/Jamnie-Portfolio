@@ -40,7 +40,8 @@ images are in `public/images/projects/feeding-san-francisco/`.
 
 The 360 slide uses 48 frames at
 `public/turntables/irene-turntable/01.webp` …
-`48.webp` (2400px wide). `frameCount`, `framePad`, and `frameExt` in
+`48.webp` (2400×1629). `aspect` must match the frames or the building is stretched.
+`frameCount`, `framePad`, and `frameExt` in
 [`src/lib/projects/irene.ts`](src/lib/projects/irene.ts) must match that folder.
 
 
@@ -66,15 +67,18 @@ Main page copy lives in [`src/lib/content.ts`](src/lib/content.ts) and the proje
 - **Type.** Bodoni Moda for the name, headings and the quotation; Inter for body, navigation
   and captions. Use the `bodoni-poster`, `bodoni-title` and `bodoni-text` utilities rather than
   the family alone: each fixes an optical size that keeps the hairlines visible.
-- **Layout.** Headings hang from the header line and content stands on the bottom margin.
-  `--gutter` and `--header-h` set the margins everywhere.
+- **Layout.** A heading always sits with the text it introduces, never across the screen from
+  it. `--gutter` and `--header-h` set the margins everywhere. Text and spacing step up on
+  monitors from 1680px.
 - **Scroll snap.** Sections settle into place from 1024px up, by proximity, so a section taller
   than the window can still be read. Irene's slide deck has its own snapping scroller from
   768px. Phones scroll freely. Snap is off under `prefers-reduced-motion`.
 - **Motion.** One entrance, on the hero, in CSS. Nothing is hidden waiting for JavaScript.
 - **Light only.** `color-scheme: only light` (CSS and the viewport meta) stops phone
   browsers' automatic dark mode from repainting the palette.
-- **Phones are pared back.** Figure captions ("Fig. 1") are hidden below `sm`.
+- **Irene's drawings.** Plans on one slide share one scale. Each opens full screen for reading.
+  Images are never shown larger than their files; `front.webp` (1393px) and `level-01.webp`
+  (820px) would both benefit from larger exports.
 
 ## Design QA screenshots
 
