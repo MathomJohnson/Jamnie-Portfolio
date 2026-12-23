@@ -52,9 +52,7 @@ Main page copy lives in [`src/lib/content.ts`](src/lib/content.ts) and the proje
 
 - **Résumé.** Replace `public/Jamnie-Whawhen-Resume.pdf`, keeping the file name. "View résumé"
   opens it in a new tab and "Download PDF" saves it.
-- **LinkedIn.** Left out until there is a real profile URL. To add it, put an
-  `<ActionLink href="…" external variant="text">LinkedIn</ActionLink>` beside "Email me" in
-  [`src/components/sections/Contact.tsx`](src/components/sections/Contact.tsx).
+- **Email and LinkedIn.** `email` and `linkedinUrl` in the same `content.ts`.
 - **Portrait.** `public/images/jamnie-whawhen.webp`, always shown whole at 2:3.
 - **Link preview and icons.** `opengraph-image.jpg`, `apple-icon.png` and `favicon.ico` in
   `src/app/` are static files; redo them if the name, portrait or intro line changes.

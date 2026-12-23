@@ -7,6 +7,7 @@ export const site = {
     "An emerging interdisciplinary designer exploring form, material, fabrication, and gesture.",
   url: "https://jamnie-portfolio.vercel.app",
   email: "jswhawhen@dons.usfca.edu",
+  linkedinUrl: "https://www.linkedin.com/in/jamnie-whawhen-1563a035a/",
   resumeUrl: "/Jamnie-Whawhen-Resume.pdf",
 } as const;
 

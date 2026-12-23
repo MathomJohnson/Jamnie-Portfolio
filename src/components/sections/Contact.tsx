@@ -1,4 +1,5 @@
 import { ActionLink } from "@/components/ActionLink";
+import { ArrowUpRight } from "@/components/icons";
 import { ResumeLinks } from "@/components/ResumeLinks";
 import { Section } from "@/components/Section";
 import { SectionHeading, SectionRule } from "@/components/SectionHeading";
@@ -19,6 +20,9 @@ export function Contact() {
         <SectionHeading section="contact" title={contact.title} />
         <div className="mt-6 flex flex-wrap items-center max-sm:flex-col max-sm:items-start gap-x-8 gap-y-2 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
           <ActionLink href={`mailto:${site.email}`}>Email me</ActionLink>
+          <ActionLink href={site.linkedinUrl} external variant="text" icon={<ArrowUpRight />}>
+            LinkedIn
+          </ActionLink>
           <ResumeLinks variant="text" />
         </div>
       </div>
