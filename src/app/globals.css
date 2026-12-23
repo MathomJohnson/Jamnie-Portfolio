@@ -181,6 +181,20 @@ body {
   }
 }
 
+/* On a project page the header's hairline fills in as the page is read. Without support it is
+   simply the solid line it is everywhere else. */
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    transform-origin: left;
+    animation: draw-rule linear;
+    animation-timeline: scroll(root);
+  }
+
+  header > div:has(> .read-progress) {
+    border-color: var(--rule);
+  }
+}
+
 /* Sections settle to the top of the screen on desktop. `proximity` never traps a section
    that is taller than the window; smaller screens scroll freely. */
 @media (min-width: 1024px) {

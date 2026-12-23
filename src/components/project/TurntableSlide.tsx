@@ -6,10 +6,10 @@ import { SlideCaption, SlideShell } from "@/components/project/slide-shared";
 export function TurntableSlide({ slide }: { slide: IreneSlide }) {
   return (
     <SlideShell id={`slide-${slide.id}`} className="irene-slide-render">
-      <div className="relative flex w-full flex-col md:h-full md:items-center md:pt-[var(--header-h)] md:max-lg:justify-center md:max-lg:pb-48">
+      <div className="relative flex w-full flex-col md:h-full lg:items-center md:pt-[var(--header-h)] md:max-lg:justify-center">
         {/* Sized so the lowest storey stops above the caption. */}
         <div
-          className="w-full md:max-w-[calc((100dvh-16rem)*1.02*var(--aspect))]"
+          className="w-full lg:max-w-[calc((100dvh-16rem)*1.02*var(--aspect))]"
           style={{ "--aspect": ireneTurntable.aspect } as React.CSSProperties}
         >
           <Turntable

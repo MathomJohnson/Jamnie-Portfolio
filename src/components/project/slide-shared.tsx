@@ -12,9 +12,9 @@ type SlideCaptionProps = {
 };
 
 const placements = {
-  over: "md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-black/90 md:via-black/60 md:to-transparent md:pt-32",
-  beside: "md:absolute md:inset-x-0 md:bottom-0 lg:right-auto lg:w-[34%] lg:pr-0",
-  below: "md:absolute md:inset-x-0 md:bottom-0",
+  over: "md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-black md:via-black/80 md:to-transparent md:pt-40 md:pb-10",
+  beside: "lg:absolute lg:bottom-0 lg:left-0 lg:w-[34%] lg:pt-0 lg:pr-0 lg:pb-10",
+  below: "lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0 lg:pb-10",
 };
 
 export function SlideCaption({
@@ -26,7 +26,11 @@ export function SlideCaption({
 }: SlideCaptionProps) {
   return (
     <div
-      className={`page-gutter pointer-events-none relative z-10 pt-5 pb-14 md:pb-10 ${placements[placement]}`}
+      data-caption
+      className={`page-gutter pointer-events-none relative z-10 shrink-0 ${
+        // Stacked, a title comes before the picture it names. Only the cover leads with its picture.
+        Heading === "h1" ? "pt-5 pb-10" : "order-first pt-10 pb-6"
+      } ${placements[placement]}`}
     >
       <Heading
         className={`leading-[1.02] text-[var(--irene-paper)] ${
@@ -58,7 +62,7 @@ export function SlideShell({
     <section
       id={id}
       data-slide
-      className={`irene-slide relative w-full shrink-0 max-md:scroll-mt-[var(--header-h)] md:h-dvh ${className}`}
+      className={`irene-slide relative w-full shrink-0 max-md:pb-8 max-md:scroll-mt-[var(--header-h)] md:h-dvh ${className}`}
     >
       {children}
     </section>

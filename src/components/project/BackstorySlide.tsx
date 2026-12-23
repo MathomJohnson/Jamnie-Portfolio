@@ -8,7 +8,7 @@ export function BackstorySlide() {
         <h2 className="bodoni-title text-[clamp(2rem,3.2vw,3rem)] leading-[1.05] tracking-[-0.015em] text-[var(--irene-steel)] lg:col-span-4">
           {ireneBackstory.label}
         </h2>
-        <div className="bodoni-title text-[clamp(2rem,4.4vw,4.5rem)] leading-[1.12] tracking-[-0.02em] lg:col-span-8">
+        <div className="bodoni-title text-[clamp(2rem,6.4vw,3.25rem)] lg:text-[clamp(2.75rem,4.4vw,4.5rem)] leading-[1.12] tracking-[-0.02em] lg:col-span-8">
           <p className="text-balance text-[var(--irene-paper)]">{ireneBackstory.body}</p>
           <p className="mt-[0.7em] text-balance text-[var(--irene-accent)] italic">
             {ireneBackstory.pull}

@@ -314,8 +314,8 @@ export function Turntable({
           />
         ) : null}
       </div>
-      {/* Under the view on phones; bottom right of the slide, level with its caption, on desktop. */}
-      <p className="page-gutter pointer-events-none flex items-center gap-3 pt-3 text-sm text-[var(--irene-paper)]/85 md:absolute md:right-0 md:bottom-10 md:z-10 md:pt-0">
+      {/* Under the view when stacked; bottom right of the slide, level with its caption, on desktop. */}
+      <p className="page-gutter pointer-events-none flex items-center gap-3 pt-3 text-sm text-[var(--irene-paper)]/85 lg:absolute lg:right-0 lg:bottom-10 lg:z-10 lg:pt-0">
         {ready ? <Rotate /> : null}
         {caption}
       </p>

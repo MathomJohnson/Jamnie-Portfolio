@@ -33,8 +33,15 @@ function useSharedScale(panels: readonly IrenePanel[]) {
       const style = getComputedStyle(frame);
       const innerW =
         frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const slide = frame.parentElement as HTMLElement;
+      const caption = slide.querySelector<HTMLElement>("[data-caption]");
+      const stacked = caption && getComputedStyle(caption).position !== "absolute";
       const innerH =
-        frame.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        slide.clientHeight -
+        parseFloat(getComputedStyle(slide).paddingTop) -
+        (stacked ? caption.offsetHeight : 0) -
+        parseFloat(style.paddingTop) -
+        parseFloat(style.paddingBottom);
       const labelH = frame.querySelector("figcaption")?.getBoundingClientRect().height ?? 48;
 
       // Stacked (phones) the slide grows with its content, so only width limits the scale.
@@ -73,10 +80,10 @@ export function PanelSlide({ slide }: { slide: IreneSlide }) {
 
   return (
     <SlideShell id={`slide-${slide.id}`}>
-      <div className="relative flex w-full flex-col md:h-full">
+      <div className="relative flex w-full flex-col justify-center md:h-full md:pt-[var(--header-h)]">
         <div
           ref={frameRef}
-          className="page-gutter flex min-h-0 flex-1 items-center justify-center pt-8 max-md:pb-6 lg:items-end md:pt-[calc(var(--header-h)+2rem)] md:pb-44 lg:pb-10 lg:pl-[36%]"
+          className="page-gutter flex justify-center md:pb-8 lg:flex-1 lg:items-end lg:pt-8 lg:pb-10 lg:pl-[36%]"
         >
           <div
             className="flex flex-col gap-8 md:grid md:items-end"

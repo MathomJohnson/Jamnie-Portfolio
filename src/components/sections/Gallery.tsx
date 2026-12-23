@@ -28,7 +28,7 @@ function ProjectTile({ project, number }: { project: Project; number: string }) 
     <Link href={`/projects/${project.slug}`} className="group flex w-full flex-col">
       {/* 4:3 tiles on phones and tablets; on desktop they fill what is left of the screen. */}
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden border border-rule lg:aspect-auto lg:min-h-72 lg:flex-1"
+        className="relative aspect-[4/3] w-full overflow-hidden border border-rule transition-colors duration-300 group-hover:border-ink group-focus-visible:border-ink lg:aspect-auto lg:min-h-72 lg:flex-1"
         style={{ backgroundColor: project.palette.paper }}
       >
         <Image

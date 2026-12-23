@@ -42,7 +42,8 @@ export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const forward = forwardKeys.includes(event.key);
-      if (!forward && !backKeys.includes(event.key)) return;
+      const jump = event.key === "Home" || event.key === "End";
+      if (!forward && !jump && !backKeys.includes(event.key)) return;
       // An enlarged drawing uses these keys to move around.
       if (document.querySelector("dialog[open]")) return;
       // Space presses the focused button; it must not also change slides.
@@ -58,6 +59,7 @@ export function SlideDeck({ children, onActiveChange }: SlideDeckProps) {
       );
 
       event.preventDefault();
+      if (jump) return scrollToSlide(event.key === "Home" ? 0 : slides.length - 1);
       scrollToSlide(Math.min(slides.length - 1, Math.max(0, current + (forward ? 1 : -1))));
     };
 

@@ -21,7 +21,9 @@ const lede = "text-[clamp(1.125rem,1.4vw,1.3125rem)] leading-[1.55] tracking-[-0
 export function FeedingSanFranciscoProject({ project }: { project: Project }) {
   return (
     <div style={{ "--accent": project.palette.accent } as React.CSSProperties}>
-      <ProjectHeader />
+      <ProjectHeader>
+        <div aria-hidden className="read-progress absolute inset-x-0 -bottom-px h-px bg-ink" />
+      </ProjectHeader>
 
       <main id="main">
         <Section id="overview">
@@ -52,22 +54,22 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
         </Section>
 
         <Sheet id="system">
-          <SheetText id="system" title="A Designed System" className="md:col-span-7">
+          <SheetText id="system" title="A Designed System" className="lg:col-span-7">
             <p className={lede}>{copy.system[0]}</p>
             <p className={`mt-6 max-w-[42rem] ${body}`}>{copy.system[1]}</p>
           </SheetText>
-          <Figure image={img.system} fig="1" label="The system" className="md:col-span-5" />
+          <Figure image={img.system} fig="1" label="The system" className="lg:col-span-5" />
         </Sheet>
 
         <Sheet id="question">
-          <SheetText id="question" title="One Question" className="md:col-span-8">
+          <SheetText id="question" title="One Question" className="lg:col-span-8">
             <p className={body}>{copy.questionIntro}</p>
             <p
               className={`mt-3 bodoni-title text-[clamp(2rem,4vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-balance italic ${accent}`}
             >
               {copy.question}
             </p>
-            <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
               {copy.boxes.map((box) => (
                 <div key={box.size} className="border-t border-ink pt-4">
                   <dt className="flex items-baseline justify-between font-medium">
@@ -84,17 +86,17 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
             image={img.openBox}
             fig="2"
             label="Inside a box"
-            className="md:col-span-4 md:justify-self-end"
+            className="lg:col-span-4 lg:justify-self-end"
             maxHeight="min(60dvh, 38rem)"
           />
         </Sheet>
 
         <Sheet id="identity">
-          <SheetText id="identity" title="Identity" className="md:col-span-5">
+          <SheetText id="identity" title="Identity" className="lg:col-span-5">
             <p className={lede}>{copy.identity[0]}</p>
             <p className={`mt-6 ${body}`}>{copy.identity[1]}</p>
           </SheetText>
-          <figure className="md:col-span-7">
+          <figure className="lg:col-span-7">
             {/* Two across on phones, where the sticker moves up beside the third card. */}
             <div className="grid grid-flow-dense grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               {img.cards.map((card) => (
@@ -120,18 +122,18 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
         </Sheet>
 
         <Sheet id="hands">
-          <SheetText id="hands" title="Many Hands" className="md:col-span-5">
+          <SheetText id="hands" title="Many Hands" className="lg:col-span-5">
             <Count value="30" label="boxes from a single event" />
             <p className={`mt-8 ${lede}`}>{copy.hands}</p>
           </SheetText>
-          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*1.5))] grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4 md:col-span-7 md:justify-self-end">
+          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*1.5))] grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4 lg:col-span-7 lg:justify-self-end">
             <Figure image={img.transport} fig="4" label="Packed for transport" />
             <Figure image={img.stickerBox} fig="5" label="Sealed" />
           </div>
         </Sheet>
 
         <Sheet id="ninety">
-          <SheetText id="ninety" title="Ninety Boxes" className="md:col-span-4">
+          <SheetText id="ninety" title="Ninety Boxes" className="lg:col-span-4">
             <Count value="90" label="curated resource boxes" />
             <p className={`mt-8 ${lede}`}>{copy.ninety}</p>
           </SheetText>
@@ -139,17 +141,17 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
             image={img.boxWall}
             fig="6"
             label="Year two, packed"
-            className="md:col-span-8 md:justify-self-end"
+            className="lg:col-span-8 lg:justify-self-end"
             maxHeight="min(64dvh, 46rem)"
           />
         </Sheet>
 
         <Sheet id="kitchen">
-          <SheetText id="kitchen" title="Mother Brown’s Kitchen" className="md:col-span-4">
+          <SheetText id="kitchen" title="Mother Brown’s Kitchen" className="lg:col-span-4">
             <p className={lede}>{copy.kitchen}</p>
           </SheetText>
           {/* Column widths follow each photo's aspect ratio so both render at the same height. */}
-          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*2.08))] grid-cols-1 gap-8 sm:grid-cols-[9fr_16fr] sm:gap-4 md:col-span-8 md:justify-self-end">
+          <div className="grid w-full sm:max-w-[min(100%,calc((100dvh-15rem)*2.08))] grid-cols-1 gap-8 sm:grid-cols-[9fr_16fr] sm:gap-4 lg:col-span-8 lg:justify-self-end">
             <Figure image={img.distribution} fig="7" label="On site" />
             <Figure image={img.recipient} fig="8" label="Received" />
           </div>
@@ -185,7 +187,7 @@ function Sheet({ id, children }: { id: string; children: ReactNode }) {
   return (
     <Section id={id}>
       <SectionRule />
-      <div className="grid flex-1 grid-cols-1 content-center items-start gap-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
+      <div className="grid flex-1 grid-cols-1 content-center items-start gap-10 lg:grid-cols-12 lg:gap-x-16">
         {children}
       </div>
     </Section>
@@ -204,7 +206,7 @@ function SheetText({
   children: ReactNode;
 }) {
   return (
-    <div className={className}>
+    <div className={`max-w-[46rem] lg:max-w-none ${className}`}>
       <SectionHeading section={id} title={title} size="small" />
       <div className="mt-7 lg:mt-9">{children}</div>
     </div>
@@ -253,7 +255,7 @@ function Figure({ image, fig, label, className = "", maxHeight }: FigureProps) {
         alt={image.alt}
         width={image.width}
         height={image.height}
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1024px) 50vw, 100vw"
         className="block h-auto w-full"
       />
       <Caption fig={fig} label={label} />

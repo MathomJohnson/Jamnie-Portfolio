@@ -38,7 +38,7 @@ export function CrossfadeSlide({ slide }: { slide: IreneSlide }) {
 
   return (
     <SlideShell id={`slide-${slide.id}`}>
-      <div ref={rootRef} className="relative w-full md:h-full">
+      <div ref={rootRef} className="relative flex w-full flex-col md:h-full">
         <div
           className="header-scrim relative w-full max-md:aspect-[var(--ar)] md:absolute md:inset-0"
           style={{ "--ar": `${slide.width} / ${slide.height}` } as React.CSSProperties}
@@ -60,8 +60,7 @@ export function CrossfadeSlide({ slide }: { slide: IreneSlide }) {
         <div
           role="group"
           aria-label="Balcony views"
-          className="page-gutter absolute right-0 z-20 flex items-center text-sm max-md:top-[calc(100vw/var(--ar))] md:bottom-7"
-          style={{ "--ar": (slide.width ?? 1) / (slide.height ?? 1) } as React.CSSProperties}
+          className="page-gutter z-20 flex items-center text-sm md:absolute md:right-0 md:bottom-7"
         >
           <span aria-hidden className="mr-2 text-[var(--irene-paper)]/85">
             View

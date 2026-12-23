@@ -22,23 +22,25 @@ export function Slide({ slide }: { slide: IreneSlide }) {
       preload={first}
       sizes="(min-width: 1024px) 62vw, 100vw"
       className={
-        drawing ? "irene-line-art object-contain" : "object-contain md:object-top lg:object-right-bottom"
+        drawing ? "irene-line-art object-contain" : "object-contain object-left lg:object-right-bottom"
       }
     />
   ) : null;
 
   return (
     <SlideShell id={`slide-${slide.id}`}>
-      <div className="relative w-full md:h-full">
+      <div className="relative flex w-full flex-col md:h-full md:max-lg:justify-center md:max-lg:pt-[calc(var(--header-h)+1.5rem)]">
         <div
-          className={`relative md:absolute md:inset-x-[var(--gutter)] md:top-[calc(var(--header-h)+2rem)] lg:bottom-10 lg:left-[36%] ${
-            drawing ? "max-md:p-4 md:bottom-52" : "md:bottom-80"
+          // Tablets: as tall as the full width allows, shrinking if the window is short.
+          className={`relative md:max-lg:min-h-0 md:max-lg:basis-[calc((100vw-2*var(--gutter))/var(--ar))] lg:absolute lg:top-[calc(var(--header-h)+2rem)] lg:right-[var(--gutter)] lg:bottom-10 lg:left-[36%] ${
+            drawing ? "page-gutter lg:px-0" : "md:page-gutter lg:px-0"
           }`}
+          style={{ "--ar": width / height } as React.CSSProperties}
         >
           {/* Never shown larger than the file itself, so it stays sharp. */}
           <div
             className={`relative mx-auto w-full max-md:aspect-[var(--ar)] md:h-full ${drawing ? "" : "lg:mr-0"}`}
-            style={{ "--ar": `${width} / ${height}`, maxWidth: width } as React.CSSProperties}
+            style={{ maxWidth: width }}
           >
             {src && drawing && width >= MIN_ZOOM_WIDTH ? (
               <ZoomableDrawing
