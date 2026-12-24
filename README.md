@@ -51,7 +51,7 @@ Main page copy lives in [`src/lib/content.ts`](src/lib/content.ts) and the proje
 [`src/lib/projects.ts`](src/lib/projects.ts). The copy is Jamnie's own; ask before changing it.
 
 - **Résumé.** Replace `public/Jamnie-Whawhen-Resume.pdf`, keeping the file name. "View résumé"
-  opens it in a new tab and "Download PDF" saves it.
+  opens it in a new tab.
 - **Email and LinkedIn.** `email` and `linkedinUrl` in the same `content.ts`.
 - **Portrait.** `public/images/jamnie-whawhen.webp`, always shown whole at 2:3.
 - **Link preview and icons.** `opengraph-image.jpg`, `apple-icon.png` and `favicon.ico` in
@@ -63,7 +63,7 @@ Main page copy lives in [`src/lib/content.ts`](src/lib/content.ts) and the proje
   defined in [`src/app/globals.css`](src/app/globals.css). Colour comes only from the projects.
   Irene keeps its near-black and brick scheme (`#100E0E`, `#6E1220`, `#C81E3A`).
 - **Type.** Bodoni Moda for the name, headings and the quotation; Inter for body, navigation
-  and captions. Use the `bodoni-poster`, `bodoni-title` and `bodoni-text` utilities rather than
+  and captions. Use the `bodoni-name`, `bodoni-poster`, `bodoni-title` and `bodoni-text` utilities rather than
   the family alone: each fixes an optical size that keeps the hairlines visible.
 - **Layout.** A heading always sits with the text it introduces, never across the screen from
   it. `--gutter` and `--header-h` set the margins everywhere. Text and spacing step up on

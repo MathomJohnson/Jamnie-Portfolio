@@ -31,7 +31,7 @@ export function FeedingSanFranciscoProject({ project }: { project: Project }) {
             <div>
               <h1
                 id="overview-title"
-                className="-ml-[0.02em] bodoni-poster text-[clamp(3.25rem,7vw,7.5rem)] leading-[0.98] tracking-[-0.03em]"
+                className="-ml-[0.02em] bodoni-poster text-[clamp(2.75rem,13vw,3.25rem)] md:text-[clamp(3rem,6.6vw,7.5rem)] leading-[0.98] tracking-[-0.03em]"
               >
                 Feeding{" "}
                 <br />

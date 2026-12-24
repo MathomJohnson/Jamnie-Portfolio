@@ -75,22 +75,46 @@ body {
   padding-inline: var(--gutter);
 }
 
-/* Bodoni's optical sizes, set a step sturdier than automatic so the hairlines survive on
-   standard-resolution screens. `poster` for the name and quotation, `title` for headings,
-   `text` for anything near body size. */
+/* Bodoni's optical sizes, far sturdier than automatic so the hairlines survive on
+   standard-resolution screens. A hairline is about 0.23 x font-size / opsz pixels thick; keep
+   that near 1px, and never under 0.65px. `name` is for the hero name, `poster` for other display
+   type, `title` for headings, `text` for anything near body size. */
+@utility bodoni-name {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 18;
+
+  /* The name is larger here, so its hairlines need less help. */
+  @media (min-width: 1280px) {
+    font-variation-settings: "opsz" 24;
+  }
+}
+
 @utility bodoni-poster {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 60;
+  font-variation-settings: "opsz" 12;
+
+  @media (min-width: 1024px) {
+    font-variation-settings: "opsz" 16;
+  }
+
+  @media (min-width: 1280px) {
+    font-variation-settings: "opsz" 20;
+  }
 }
 
 @utility bodoni-title {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 24;
+  font-variation-settings: "opsz" 8;
+
+  @media (min-width: 1280px) {
+    font-variation-settings: "opsz" 10;
+  }
 }
 
+/* 6 is the sturdiest the font goes. */
 @utility bodoni-text {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 12;
+  font-variation-settings: "opsz" 6;
 }
 
 /* Tracked capitals: the masthead and the discipline line only. */

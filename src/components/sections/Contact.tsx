@@ -1,6 +1,5 @@
 import { ActionLink } from "@/components/ActionLink";
 import { ArrowUpRight } from "@/components/icons";
-import { ResumeLinks } from "@/components/ResumeLinks";
 import { Section } from "@/components/Section";
 import { SectionHeading, SectionRule } from "@/components/SectionHeading";
 import { contact, site } from "@/lib/content";
@@ -23,7 +22,9 @@ export function Contact() {
           <ActionLink href={site.linkedinUrl} external variant="text" icon={<ArrowUpRight />}>
             LinkedIn
           </ActionLink>
-          <ResumeLinks variant="text" />
+          <ActionLink href={site.resumeUrl} external variant="text" icon={<ArrowUpRight />}>
+            View résumé
+          </ActionLink>
         </div>
       </div>
 

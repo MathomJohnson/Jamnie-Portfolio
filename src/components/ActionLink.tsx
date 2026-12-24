@@ -6,8 +6,6 @@ type ActionLinkProps = {
   icon?: ReactNode;
   /** Opens in a new tab. */
   external?: boolean;
-  /** Saves the target instead of opening it, under this file name. */
-  download?: string;
   /** `outline` is the one main action in a group; `text` is everything beside it. */
   variant?: "outline" | "text";
 };
@@ -23,13 +21,11 @@ export function ActionLink({
   children,
   icon,
   external = false,
-  download,
   variant = "outline",
 }: ActionLinkProps) {
   return (
     <a
       href={href}
-      download={download}
       {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
       className={`inline-flex items-center gap-3 text-[0.9375rem] font-medium transition-colors duration-300 ${variants[variant]}`}
     >
